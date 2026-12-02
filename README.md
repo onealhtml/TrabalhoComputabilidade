@@ -27,6 +27,9 @@ sentença foi **ACEITA** ou **REJEITADA**.
 
 ## Como executar
 
+**Online, sem instalar nada:** https://163-176-202-35.sslip.io (no ar até o dia da
+apresentação, 02/12/2026; depois disso, use uma das opções abaixo).
+
 **Windows sem instalar nada:** dê dois cliques em `SimuladorAFND.exe` (vai na raiz do
 zip da entrega). Ele já traz o núcleo em C, o servidor e as páginas; abre uma janela
 de terminal (fechar a janela encerra o simulador) e o navegador em
