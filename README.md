@@ -27,7 +27,16 @@ sentença foi **ACEITA** ou **REJEITADA**.
 
 ## Como executar
 
-Todos os comandos a partir da pasta raiz do projeto.
+**Jeito mais rápido (um comando):** com Python 3 e um compilador C instalados,
+
+- **Windows:** dê dois cliques em `executar.bat`.
+- **Linux/macOS:** rode `sh executar.sh` na pasta do projeto.
+
+O script compila o núcleo em C (se ainda não estiver compilado), instala o Flask num
+ambiente próprio (`.venv`, precisa de internet só na primeira vez), sobe o servidor e
+abre o navegador em http://127.0.0.1:5000.
+
+Passo a passo manual, com todos os comandos a partir da pasta raiz do projeto:
 
 **1. Compilar o núcleo em C**
 

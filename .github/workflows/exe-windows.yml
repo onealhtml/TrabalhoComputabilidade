@@ -1,0 +1,58 @@
+# Gera o SimuladorAFND.exe para Windows: compila o núcleo em C com o MinGW,
+# roda os testes e empacota o servidor, as páginas, os exemplos e o núcleo num
+# único .exe com o PyInstaller. Depois sobe o .exe e confere uma simulação.
+# O .exe fica disponível como artefato da execução, na aba Actions.
+name: Gerar .exe para Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [exe-windows]
+
+jobs:
+  exe:
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compilar o núcleo em C
+        shell: bash
+        run: |
+          mkdir -p build
+          gcc -std=c11 -O2 -static -o build/TrabalhoComputabilidade.exe src/*.c
+
+      - name: Testes do núcleo
+        run: python testes/testar.py build/TrabalhoComputabilidade.exe
+
+      - name: Empacotar com o PyInstaller
+        run: |
+          python -m pip install flask pyinstaller
+          pyinstaller --onefile --noconfirm --name SimuladorAFND --add-data "servidor/static:servidor/static" --add-data "exemplos:exemplos" --add-binary "build/TrabalhoComputabilidade.exe:build" servidor/app.py
+
+      - name: Testar o .exe
+        shell: pwsh
+        run: |
+          $env:PORTA = "5099"
+          $p = Start-Process -FilePath dist\SimuladorAFND.exe -PassThru
+          $ok = $false
+          for ($i = 0; $i -lt 40; $i++) {
+            try { Invoke-WebRequest http://127.0.0.1:5099/ -UseBasicParsing | Out-Null; $ok = $true; break } catch { Start-Sleep 1 }
+          }
+          if (-not $ok) { throw "o servidor do .exe não subiu" }
+          $texto = Get-Content exemplos\termina_abb.afn -Raw
+          $corpo = @{ texto = $texto; sentenca = "ababb" } | ConvertTo-Json
+          $r = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:5099/api/simular -ContentType "application/json; charset=utf-8" -Body ([Text.Encoding]::UTF8.GetBytes($corpo))
+          if ($r.resultado -ne "ACEITA") { throw "resultado inesperado: $($r.resultado)" }
+          Write-Host "ababb no termina_abb: $($r.resultado)"
+          Stop-Process -Id $p.Id -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SimuladorAFND-windows
+          path: dist/SimuladorAFND.exe
