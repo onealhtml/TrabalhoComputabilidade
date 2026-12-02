@@ -27,7 +27,14 @@ sentença foi **ACEITA** ou **REJEITADA**.
 
 ## Como executar
 
-**Jeito mais rápido (um comando):** com Python 3 e um compilador C instalados,
+**Windows sem instalar nada:** dê dois cliques em `SimuladorAFND.exe` (vai na raiz do
+zip da entrega). Ele já traz o núcleo em C, o servidor e as páginas; abre uma janela
+de terminal (fechar a janela encerra o simulador) e o navegador em
+http://127.0.0.1:5000. Se o Windows mostrar "O Windows protegeu o computador", clique
+em **Mais informações → Executar assim mesmo** (o aviso aparece porque o programa não
+tem assinatura digital). O .exe é gerado pelo workflow `.github/workflows/exe-windows.yml`.
+
+**Jeito mais rápido com o código-fonte (um comando):** com Python 3 e um compilador C instalados,
 
 - **Windows:** dê dois cliques em `executar.bat`.
 - **Linux/macOS:** rode `sh executar.sh` na pasta do projeto.
