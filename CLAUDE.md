@@ -3,11 +3,9 @@
 Trabalho da disciplina de Computabilidade (UNISC, Prof. Ivan L. Süptitz).
 **Entrega e apresentação: 02/12/2026** (zip no virtual até 19h, apresentação na aula do mesmo dia).
 
-Grupo:
-- Lorenzo Farias (`onealhtml`): núcleo em C
-- Pedro Cabral Buchaim (`Tinpack`): servidor em Python e desenho do autômato/árvore
-- João Vitor Cossettin Napoleão: páginas web (HTML, CSS, JS), layout e testes de uso
-- Bernardo Soares Nunes (`besoaresn`): exemplos, README e relatório
+Grupo: Bernardo Soares Nunes (`besoaresn`), João Vitor Cossettin Napoleão, Lorenzo Farias
+(`onealhtml`) e Pedro Cabral Buchaim (`Tinpack`). A divisão da apresentação está em
+`docs/apresentacao.md`; o relatório final não tem seção de distribuição de tarefas.
 
 ## Arquitetura
 
