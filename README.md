@@ -27,8 +27,8 @@ sentença foi **ACEITA** ou **REJEITADA**.
 
 ## Como executar
 
-**Online, sem instalar nada:** https://163-176-202-35.sslip.io (no ar até o dia da
-apresentação, 02/12/2026; depois disso, use uma das opções abaixo).
+**Online, sem instalar nada:** https://163-176-202-35.sslip.io (no ar até
+09/12/2026; depois disso, use uma das opções abaixo).
 
 **Executável para Windows:** o `SimuladorAFND.exe` (núcleo em C, servidor e páginas num
 arquivo só) não vai no zip por causa do limite de tamanho do envio. Ele é gerado pelo
