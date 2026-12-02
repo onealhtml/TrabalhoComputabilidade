@@ -16,7 +16,7 @@ cada um apresenta a sua parte, mas o professor pode perguntar sobre qualquer par
 
 | Ordem | Quem | Slides | O que mostrar |
 |---|---|---|---|
-| 1 | Bernardo | 1 (capa) | Apresenta o grupo e o tema |
+| 1 | João | 1 (capa) | Apresenta o grupo e o tema |
 | 2 | João | 2 (arquitetura) + demo item 1 | As três partes (página, servidor, núcleo em C); no navegador: Salvar arquivo, Novo, Abrir arquivo |
 | 3 | Bernardo | 3 (demonstração) itens 1 e 2 | Tela 1: campos da quíntupla, tabela e lista de transições, erro com destino `q99` |
 | 4 | Lorenzo | 3 (demonstração) itens 3 a 7 | Tela 2: `+2.5e-10`, `ababb`, `1100`, `doub` e `if2` |
