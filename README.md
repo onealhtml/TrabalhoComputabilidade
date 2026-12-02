@@ -32,7 +32,7 @@ apresentação, 02/12/2026; depois disso, use uma das opções abaixo).
 
 **Executável para Windows:** o `SimuladorAFND.exe` (núcleo em C, servidor e páginas num
 arquivo só) não vai no zip por causa do limite de tamanho do envio. Ele é gerado pelo
-workflow `.github/workflows/exe-windows.yml` (GitHub Actions).
+workflow do GitHub Actions do repositório do projeto.
 
 **Jeito mais rápido com o código-fonte (um comando):** com Python 3 e um compilador C instalados,
 

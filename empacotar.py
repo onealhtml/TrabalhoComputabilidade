@@ -14,7 +14,9 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent
 NOME = "TrabalhoComputabilidade"
-FORA_DO_ZIP = (".claude/", "CLAUDE.md", "relatorio/Esboço")
+# Só o que interessa para quem avalia: ferramentas e documentos internos do grupo ficam no repositório.
+FORA_DO_ZIP = (".claude/", "CLAUDE.md", "relatorio/Esboço", ".github/", ".gitignore", "empacotar.py",
+               "docs/apresentacao.md")
 
 
 def arquivos_do_projeto():
