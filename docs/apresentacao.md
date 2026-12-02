@@ -19,7 +19,7 @@ cada um apresenta a sua parte, mas o professor pode perguntar sobre qualquer par
 | 1 | João | 1 (capa) | Apresenta o grupo e o tema |
 | 2 | João | 2 (arquitetura) + demo item 1 | As três partes (página, servidor, núcleo em C); no navegador: Salvar arquivo, Novo, Abrir arquivo |
 | 3 | Bernardo | 3 (demonstração) itens 1 e 2 | Tela 1: campos da quíntupla, tabela e lista de transições, erro com destino `q99` |
-| 4 | Lorenzo | 3 (demonstração) itens 3 a 7 | Tela 2: `+2.5e-10`, `ababb`, `1100`, `doub` e `if2` |
+| 4 | Lorenzo | 3 (demonstração) itens 3 a 6 | Tela 2 com o `binario_101_ou_00`: `1100` passo a passo (ε e árvore) até ACEITA, `10` REJEITADA e `1a` fora do alfabeto |
 | 5 | Bernardo | 4 (servidor Flask) | `app.py` chamando o C com `subprocess` e as rotas |
 | 6 | Pedro | 5 e 6 (código C) | `delta[e][s]` como conjunto e coluna `EPSILON`; `construir_arvore` e a árvore rodando no navegador |
 | 7 | Todos | 7 (perguntas); 8 e 9 (reserva) | Respostas curtas nas notas do slide 7; os slides 8 (não determinismo) e 9 (fecho-ε) só se perguntarem |
@@ -29,11 +29,11 @@ cada um apresenta a sua parte, mas o professor pode perguntar sobre qualquer par
 1. `?exemplo=numeros_reais` → tela de especificação; mostrar tabela, lista e o .afn gerado;
    salvar o arquivo, clicar em **Novo** e abrir de novo.
 2. Introduzir um erro (destino `q99`) e mostrar a mensagem do C.
-3. Execução de `+2.5e-10` passo a passo: fecho-ε acrescentando estados (sinal opcional).
-4. `?exemplo=termina_abb&sentenca=ababb`: a árvore abrindo um ramo a cada `a`.
-5. `?exemplo=binario_101_ou_00&sentenca=1100&passo=fim`: ε no início escolhendo a condição.
-6. `?exemplo=palavras_chave&sentenca=doub&passo=fim`: REJEITADA (fim fora de estado final).
-7. Sentença com símbolo fora do alfabeto (`if2`).
+3. `?exemplo=binario_101_ou_00&sentenca=1100`: no passo 0 o fecho-ε já dá {s, a0, b0}
+   (o ε escolhe a condição); com **Próximo**, a árvore se divide a cada passo.
+4. Até o fim de `1100`: um caminho chega em `b2`, que é final: ACEITA.
+5. `10` no mesmo autômato: nenhum caminho termina em estado final: REJEITADA.
+6. `1a`: símbolo fora do alfabeto, recusado antes de executar.
 
 ## Perguntas prováveis (todos devem saber responder)
 
