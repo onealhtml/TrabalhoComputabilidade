@@ -20,11 +20,14 @@ from pathlib import Path
 
 from flask import Flask, jsonify, request, send_from_directory
 
-RAIZ = Path(__file__).resolve().parent.parent
+# Empacotado com o PyInstaller (o .exe de Windows), os arquivos do projeto ficam
+# na pasta temporária sys._MEIPASS, com a mesma organização de pastas.
+EMPACOTADO = getattr(sys, "frozen", False)
+RAIZ = Path(sys._MEIPASS) if EMPACOTADO else Path(__file__).resolve().parent.parent
 PASTA_EXEMPLOS = RAIZ / "exemplos"
 PASTAS_BUILD = ("cmake-build-debug", "cmake-build-release", "build")
 
-app = Flask(__name__, static_folder="static", static_url_path="")
+app = Flask(__name__, static_folder=str(RAIZ / "servidor" / "static"), static_url_path="")
 
 
 def encontrar_executavel():
@@ -138,5 +141,12 @@ if __name__ == "__main__":
     if encontrar_executavel() is None:
         print("AVISO: núcleo em C não encontrado; compile com o CMake (veja o README).", file=sys.stderr)
     porta = int(os.environ.get("PORTA", "5000"))
-    print(f"Simulador no ar: abra http://127.0.0.1:{porta} no navegador (Ctrl+C para parar)")
+    if EMPACOTADO:
+        # No .exe não há terminal para digitar o endereço: abre o navegador sozinho.
+        import threading
+        import webbrowser
+        threading.Timer(1.5, webbrowser.open, [f"http://127.0.0.1:{porta}"]).start()
+        print(f"Simulador no ar em http://127.0.0.1:{porta} (feche esta janela para parar)")
+    else:
+        print(f"Simulador no ar: abra http://127.0.0.1:{porta} no navegador (Ctrl+C para parar)")
     app.run(host="127.0.0.1", port=porta, debug=False)
