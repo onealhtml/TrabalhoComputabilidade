@@ -19,9 +19,9 @@ cada um apresenta a sua parte, mas o professor pode perguntar sobre qualquer par
 | 1 | Bernardo | 1 (capa) | Apresenta o grupo e o tema |
 | 2 | João | 2 (arquitetura) + demo item 1 | As três partes (página, servidor, núcleo em C); no navegador: Salvar arquivo, Novo, Abrir arquivo |
 | 3 | Bernardo | 3 (demonstração) itens 1 e 2 | Tela 1: campos da quíntupla, tabela e lista de transições, erro com destino `q99` |
-| 4 | Pedro | 3 (demonstração) itens 3 a 7 | Tela 2: `+2.5e-10`, `ababb`, `1100`, `doub` e `if2` |
-| 5 | Pedro | 4 (servidor Flask) | `app.py` chamando o C com `subprocess` e as rotas |
-| 6 | Lorenzo | 5, 6 e 7 (código C) | `delta[e][s]` como conjunto e coluna `EPSILON`; `fecho_epsilon` com pilha; `construir_arvore`, mostrando cada um rodando no navegador |
+| 4 | Lorenzo | 3 (demonstração) itens 3 a 7 | Tela 2: `+2.5e-10`, `ababb`, `1100`, `doub` e `if2` |
+| 5 | Bernardo | 4 (servidor Flask) | `app.py` chamando o C com `subprocess` e as rotas |
+| 6 | Pedro | 5, 6 e 7 (código C) | `delta[e][s]` como conjunto e coluna `EPSILON`; `fecho_epsilon` com pilha; `construir_arvore`, mostrando cada um rodando no navegador |
 | 7 | Todos | 8 (perguntas) e 9 (reserva) | Respostas curtas nas notas do slide 8; o slide 9 só se perguntarem sobre o não determinismo |
 
 ## Demonstração sugerida
